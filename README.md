@@ -37,6 +37,25 @@ A MetaTrader 5 Expert Advisor, written in MQL5, that detects strong bullish impu
 | `InpBeTriggerR` | 1.0 | Profit in R that moves the stop to breakeven |
 | `InpLabEnable` | `true` | Record impulses and simulate entries to CSV |
 
+## Reading the lab CSV
+
+The file is named `<prefix>_<symbol>_<timeframe>.csv`, uses `;` as the separator and is saved in the terminal's common `Files` folder. New rows are appended, so use the `run` and `cfg` columns to separate sessions and settings.
+
+Each impulse produces one row per entry type and breakeven level. With the default four levels, that is 12 rows. Filter by `leg` and `be_r` before counting impulses or averaging results, or the same move is counted several times.
+
+| Column | Meaning |
+|---|---|
+| `leg` | Simulated entry: `limit`, `market` or `breakout` |
+| `leg_status` | `filled`, or the reason there is no finished trade: `expired`, `too_close`, `invalid_risk`, `deep_pullback`, `no_breakout`, `incomplete` |
+| `risk_ok` | 1 if the risk is inside the range allowed by the inputs |
+| `mfe_r`, `mae_r` | Best and worst excursion in R, until the initial stop or the target |
+| `mfe_full_r` | Best excursion in R when the target is ignored |
+| `be_r` | Breakeven trigger tested in this row, in R (0 = none) |
+| `result_r` | Result in R; empty if the simulated trade did not close |
+| `exit_why` | `stop`, `be`, `target` or `timeout` |
+
+`incomplete` marks simulations that were still open when the EA was removed or the test ended.
+
 ## Limitations
 
 - Long trades only.
